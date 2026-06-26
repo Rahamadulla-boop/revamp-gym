@@ -1,0 +1,594 @@
+/* ==========================================================================
+   REVAMP FITNESS & WELLNESS - ADMIN DASHBOARD STYLESHEET
+   ========================================================================== */
+
+/* --- Admin General Layout --- */
+.admin-body {
+  background-color: #0c0c0c;
+  color: #e5e5e5;
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Admin Authentication Portal --- */
+.admin-login-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #181818 0%, #070707 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5000;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.login-card p {
+  color: #a0a0a0;
+  margin-bottom: 2rem;
+}
+
+.login-card .form-group {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.login-card .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.login-error {
+  color: #ff4444;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  display: none;
+}
+
+/* --- Admin Panel Frame --- */
+.admin-container {
+  display: flex;
+  width: 100%;
+  position: relative;
+}
+
+/* Sidebar Styling */
+.admin-sidebar {
+  width: 280px;
+  background-color: #111111;
+  border-right: 1px solid rgba(255, 215, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-header h2 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-header p {
+  font-size: 0.7rem;
+  color: #FFD700;
+  text-transform: uppercase;
+}
+
+.sidebar-menu {
+  flex-grow: 1;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.8rem 1.2rem;
+  color: #a0a0a0;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar-link i {
+  font-size: 1rem;
+  width: 20px;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.05);
+}
+
+.sidebar-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff4444;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+/* Main Content Wrapper */
+.admin-content-wrapper {
+  margin-left: 280px;
+  flex-grow: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header {
+  height: 80px;
+  background-color: #111;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+}
+
+.admin-header h1 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #FFD700;
+  color: #111;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-main {
+  padding: 3rem;
+  flex-grow: 1;
+}
+
+/* --- Dashboard Overview Panel --- */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-card-info h3 {
+  font-size: 0.8rem;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.stat-card-info p {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FFD700;
+  line-height: 1;
+}
+
+.stat-card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: rgba(255, 215, 0, 0.05);
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Dashboard Charts Grid */
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.chart-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.chart-card h3 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Data Table Styling --- */
+.table-container {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th, .admin-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-table th {
+  background-color: rgba(255, 255, 255, 0.01);
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #FFD700;
+}
+
+.admin-table td {
+  font-size: 0.9rem;
+}
+
+.admin-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Action Badges & Buttons */
+.badge {
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-pending {
+  background: rgba(241, 196, 15, 0.15);
+  color: #f1c40f;
+}
+
+.badge-completed {
+  background: rgba(0, 200, 83, 0.15);
+  color: #00C853;
+}
+
+.action-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.btn-edit {
+  background: rgba(255, 215, 0, 0.1);
+  color: #FFD700;
+  border-color: rgba(255, 215, 0, 0.2);
+}
+
+.btn-edit:hover {
+  background: #FFD700;
+  color: #111;
+}
+
+.btn-delete {
+  background: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+  border-color: rgba(255, 68, 68, 0.2);
+}
+
+.btn-delete:hover {
+  background: #ff4444;
+  color: #fff;
+}
+
+.btn-complete {
+  background: rgba(0, 200, 83, 0.1);
+  color: #00C853;
+  border-color: rgba(0, 200, 83, 0.2);
+}
+
+.btn-complete:hover {
+  background: #00C853;
+  color: #111;
+}
+
+/* Panel Views Toggling */
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.active {
+  display: block;
+}
+
+.panel-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* --- Admin Forms & Modals --- */
+.admin-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.admin-modal-content {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* File Upload Drag-Drop UI */
+.file-upload-wrapper {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border: 2px dashed rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.01);
+  transition: all 0.3s ease;
+  margin-bottom: 1.5rem;
+}
+
+.file-upload-wrapper:hover {
+  border-color: #FFD700;
+  background: rgba(255, 215, 0, 0.02);
+}
+
+.file-upload-wrapper input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-upload-wrapper i {
+  font-size: 2rem;
+  color: #FFD700;
+  margin-bottom: 10px;
+}
+
+.file-upload-wrapper p {
+  font-size: 0.85rem;
+  color: #a0a0a0;
+}
+
+.image-preview-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  margin-top: 10px;
+  display: none;
+}
+
+.image-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Rich Text Editor Skin (Simplistic) */
+.rich-text-editor {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.editor-toolbar {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+  display: flex;
+  gap: 10px;
+}
+
+.editor-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.editor-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFD700;
+}
+
+.editor-textarea {
+  min-height: 200px;
+  padding: 1rem;
+  color: #e5e5e5;
+  background: transparent;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* Media Item Grid inside Gallery Panel */
+.admin-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.admin-gallery-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.admin-gallery-media {
+  height: 150px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.admin-gallery-footer {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-gallery-footer span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+
+/* Responsive Dashboard */
+@media (max-width: 1024px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 70px;
+  }
+  .sidebar-header h2, .sidebar-header p, .sidebar-link span, .sidebar-footer span {
+    display: none;
+  }
+  .sidebar-link {
+    justify-content: center;
+    padding: 0.8rem 0;
+  }
+  .admin-content-wrapper {
+    margin-left: 70px;
+  }
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+  .admin-main {
+    padding: 1.5rem;
+  }
+  .admin-header {
+    padding: 0 1.5rem;
+  }
+}

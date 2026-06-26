@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin CMS Dashboard | Revamp Fitness & Wellness</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  
+  <!-- Chart.js CDN for Analytics Graphing -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- 1. ADMIN LOGIN PORTAL OVERLAY -->
+  <div id="admin-login-portal" class="admin-login-wrapper">
+    <div class="glass-card login-card">
+      <i class="fas fa-user-lock text-gold" style="font-size: 3rem; margin-bottom: 1.5rem;"></i>
+      <h2>Admin Login</h2>
+      <p>Revamp Fitness CMS Center</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="admin@revamp.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="admin123" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login to CMS</button>
+      </form>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- 2. ADMIN DASHBOARD CONTAINER -->
+  <div id="admin-dashboard-container" class="admin-container" style="display: none;">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <h2>REVAMP CMS</h2>
+        <p>Fitness Management</p>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="sidebar-link active" data-panel="dashboard"><i class="fas fa-chart-line"></i> <span>Dashboard</span></div>
+        <div class="sidebar-link" data-panel="hero"><i class="fas fa-tv"></i> <span>Hero Banner</span></div>
+        <div class="sidebar-link" data-panel="trainers"><i class="fas fa-user-friends"></i> <span>Trainers</span></div>
+        <div class="sidebar-link" data-panel="programs"><i class="fas fa-dumbbell"></i> <span>Programs</span></div>
+        <div class="sidebar-link" data-panel="membership"><i class="fas fa-tags"></i> <span>Memberships</span></div>
+        <div class="sidebar-link" data-panel="gallery"><i class="fas fa-images"></i> <span>Gallery</span></div>
+        <div class="sidebar-link" data-panel="transformations"><i class="fas fa-compress-arrows-alt"></i> <span>Transformations</span></div>
+        <div class="sidebar-link" data-panel="blogs"><i class="fas fa-blog"></i> <span>Blog Posts</span></div>
+        <div class="sidebar-link" data-panel="testimonials"><i class="fas fa-comment-alt"></i> <span>Testimonials</span></div>
+        <div class="sidebar-link" data-panel="enquiries"><i class="fas fa-envelope-open-text"></i> <span>Enquiries</span></div>
+        <div class="sidebar-link" data-panel="settings"><i class="fas fa-cog"></i> <span>Settings</span></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></div>
+      </div>
+    </aside>
+
+    <!-- Content Workspace -->
+    <div class="admin-content-wrapper">
+      <header class="admin-header">
+        <h1 id="panel-title">CMS Control Panel</h1>
+        <div class="admin-profile">
+          <span style="font-size:0.9rem; color:#a0a0a0;">Welcome, Admin</span>
+          <div class="admin-avatar">A</div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <!-- ================= PANEL: DASHBOARD ================= -->
+        <section id="panel-dashboard" class="admin-panel active">
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <div class="stat-card-info">
+                <h3>Trainers</h3>
+                <p id="dash-count-trainers">0</p>
+              </div>
+              <div class="stat-card-icon"><i class="fas fa-user-shield"></i></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-info">
+                <h3>Total Enquiries</h3>
+                <p id="dash-count-enquiries">0</p>
+              </div>
+              <div class="stat-card-icon"><i class="fas fa-envelope"></i></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-info">
+                <h3>Gallery Files</h3>
+                <p id="dash-count-gallery">0</p>
+              </div>
+              <div class="stat-card-icon"><i class="fas fa-image"></i></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-info">
+                <h3>Blog Posts</h3>
+                <p id="dash-count-blogs">0</p>
+              </div>
+              <div class="stat-card-icon"><i class="fas fa-edit"></i></div>
+            </div>
+          </div>
+
+          <div class="dashboard-charts">
+            <div class="chart-card">
+              <h3>Enquiries Intake Trend</h3>
+              <canvas id="chart-trend"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Goals Distribution</h3>
+              <canvas id="chart-goal"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:1.5rem;">
+            <h3 style="font-size:1.1rem; text-transform:uppercase; margin-bottom:1.5rem;">Recent Inflow Enquiries</h3>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Member Name</th>
+                    <th>Fitness Goal</th>
+                    <th>Enquiry Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-recent-enquiries">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: HERO MANAGEMENT ================= -->
+        <section id="panel-hero" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Manage Hero Banner</h2>
+          </div>
+          <div class="glass-card">
+            <form id="hero-form">
+              <div class="form-group">
+                <label for="hero-heading-input" class="form-label">Main Heading</label>
+                <input type="text" id="hero-heading-input" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="hero-subheading-input" class="form-label">Subheading / Description</label>
+                <input type="text" id="hero-subheading-input" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="hero-video-url-input" class="form-label">Cinematic Background Video URL</label>
+                <input type="url" id="hero-video-url-input" class="form-control" required>
+                <p style="font-size:0.8rem; color:#a0a0a0; margin-top:5px;">Provide a direct video stream link (e.g. mp4 extension).</p>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Hero configurations</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: TRAINER MANAGEMENT ================= -->
+        <section id="panel-trainers" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Coaches Directory</h2>
+            <button id="btn-add-trainer" class="btn btn-primary"><i class="fas fa-plus"></i> Add Trainer</button>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Trainer Name</th>
+                    <th>Certification</th>
+                    <th>Specialization</th>
+                    <th>Experience</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="trainers-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: PROGRAMS MANAGEMENT ================= -->
+        <section id="panel-programs" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Workout Programs</h2>
+            <button id="btn-add-program" class="btn btn-primary"><i class="fas fa-plus"></i> Add Program</button>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Program Title</th>
+                    <th>Duration</th>
+                    <th>Summary</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="programs-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: MEMBERSHIP PLANS ================= -->
+        <section id="panel-membership" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Membership Pricing Plans</h2>
+            <button id="btn-add-membership" class="btn btn-primary"><i class="fas fa-plus"></i> Add Tier</button>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Tier Name</th>
+                    <th>Price</th>
+                    <th>Billing Cycle</th>
+                    <th>Core Features</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="memberships-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: GALLERY MANAGEMENT ================= -->
+        <section id="panel-gallery" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Media Manager</h2>
+          </div>
+          
+          <div class="glass-card" style="margin-bottom: 2rem;">
+            <h3 style="font-size:1rem; text-transform:uppercase; margin-bottom:1rem;">Upload Media File</h3>
+            <form id="gallery-form" style="display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-end;">
+              <div class="form-group" style="flex:1; min-width:200px; margin-bottom:0;">
+                <label for="gallery-file-input" class="form-label">Select Image / Video File</label>
+                <input type="file" id="gallery-file-input" class="form-control" accept="image/*,video/*" required>
+              </div>
+              <div class="form-group" style="width:200px; margin-bottom:0;">
+                <label for="gallery-category-input" class="form-label">Category</label>
+                <select id="gallery-category-input" class="form-control" style="background-color:#1a1a1a;" required>
+                  <option value="gym">Gym Environment</option>
+                  <option value="equipment">Equipment</option>
+                  <option value="workout">Workout</option>
+                  <option value="transformation">Before After</option>
+                  <option value="ladies-batch">Ladies Batch</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Upload</button>
+            </form>
+          </div>
+
+          <div class="admin-gallery-grid" id="gallery-manager-grid">
+            <!-- JS Injected -->
+          </div>
+        </section>
+
+        <!-- ================= PANEL: TRANSFORMATIONS CRUD ================= -->
+        <section id="panel-transformations" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Before & After Transform Sheets</h2>
+            <button id="btn-add-transformation" class="btn btn-primary"><i class="fas fa-plus"></i> Add Profile</button>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Photos</th>
+                    <th>Client Name</th>
+                    <th>Weight Lost</th>
+                    <th>Duration</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="transformations-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: BLOG POSTS CRUD ================= -->
+        <section id="panel-blogs" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Gym Articles</h2>
+            <button id="btn-add-blog" class="btn btn-primary"><i class="fas fa-plus"></i> Write Blog</button>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Cover</th>
+                    <th>Blog Title</th>
+                    <th>Category</th>
+                    <th>Published Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="blogs-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: TESTIMONIALS CRUD ================= -->
+        <section id="panel-testimonials" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Reviews and Feedback</h2>
+            <button id="btn-add-testimonial" class="btn btn-primary"><i class="fas fa-plus"></i> Add Testimonial</button>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Avatar</th>
+                    <th>Reviewer</th>
+                    <th>Stars</th>
+                    <th>Feedback Review</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="testimonials-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: ENQUIRIES LOG ================= -->
+        <section id="panel-enquiries" class="admin-panel">
+          <div class="panel-header-actions" style="margin-bottom: 1.5rem;">
+            <h2>Enquiries Register</h2>
+          </div>
+
+          <div style="display:flex; gap:1.5rem; margin-bottom:2rem; flex-wrap:wrap;">
+            <input type="text" id="enquiries-search" class="form-control" style="max-width:350px;" placeholder="Search by name, phone or goal...">
+            <select id="enquiries-filter" class="form-control" style="width:200px; background-color:#1a1a1a;">
+              <option value="all">All Enquiries</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="glass-card" style="padding:1.5rem;">
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Fitness Goal</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiries-table-body">
+                  <!-- JS Injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PANEL: GLOBAL SETTINGS ================= -->
+        <section id="panel-settings" class="admin-panel">
+          <div class="panel-header-actions">
+            <h2>Global Settings Configuration</h2>
+          </div>
+          <div class="glass-card">
+            <form id="settings-form">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="set-gym-name" class="form-label">Gym Name</label>
+                  <input type="text" id="set-gym-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="set-tamil-name" class="form-label">Tamil Name / Subtitle</label>
+                  <input type="text" id="set-tamil-name" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-tagline" class="form-label">Tagline</label>
+                <input type="text" id="set-tagline" class="form-control" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="set-phone" class="form-label">Support Phone</label>
+                  <input type="text" id="set-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="set-whatsapp" class="form-label">WhatsApp Number (e.g. 919791293860)</label>
+                  <input type="text" id="set-whatsapp" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-grid-3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;">
+                <div class="form-group">
+                  <label for="set-facebook" class="form-label">Facebook Profile URL</label>
+                  <input type="url" id="set-facebook" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="set-instagram" class="form-label">Instagram Profile URL</label>
+                  <input type="url" id="set-instagram" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="set-youtube" class="form-label">YouTube URL</label>
+                  <input type="url" id="set-youtube" class="form-control">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-address" class="form-label">Gym Address</label>
+                <textarea id="set-address" class="form-control" rows="3" required></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="set-working-hours" class="form-label">Working Hours Description</label>
+                  <input type="text" id="set-working-hours" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="set-ladies-hours" class="form-label">Ladies Batch Timing Description</label>
+                  <input type="text" id="set-ladies-hours" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-map-embed" class="form-label">Google Maps iframe Embed Source Link (src parameter)</label>
+                <input type="url" id="set-map-embed" class="form-control" required>
+              </div>
+
+              <div class="form-grid-2" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem; margin-top:1.5rem;">
+                <div class="form-group">
+                  <label for="set-seo-title" class="form-label">SEO Meta Title</label>
+                  <input type="text" id="set-seo-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="set-seo-description" class="form-label">SEO Meta Description</label>
+                  <input type="text" id="set-seo-description" class="form-control" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Save Settings</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       MODAL POPUPS FOR CRUD MANAGEMENTS
+       ============================================================= -->
+
+  <!-- MODAL: TRAINER CRUD -->
+  <div class="admin-modal" id="modal-trainer">
+    <div class="glass-card admin-modal-content">
+      <h3 style="font-size:1.3rem; text-transform:uppercase; margin-bottom:1.5rem;">Trainer Editor</h3>
+      <form id="trainer-form">
+        <input type="hidden" id="trainer-id-input">
+        <input type="hidden" id="trainer-photo-url">
+        
+        <div class="form-group">
+          <label for="trainer-name-input" class="form-label">Trainer Name</label>
+          <input type="text" id="trainer-name-input" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Trainer Photo</label>
+          <div class="file-upload-wrapper">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drag & drop or click to choose trainer image</p>
+            <input type="file" id="trainer-photo-input" accept="image/*">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="trainer-spec-input" class="form-label">Specialization</label>
+            <input type="text" id="trainer-spec-input" class="form-control" placeholder="e.g. Strength Conditioning" required>
+          </div>
+          <div class="form-group">
+            <label for="trainer-exp-input" class="form-label">Experience (Years/Schedules)</label>
+            <input type="text" id="trainer-exp-input" class="form-control" placeholder="e.g. 5 Years" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="trainer-cert-input" class="form-label">Certifications</label>
+          <input type="text" id="trainer-cert-input" class="form-control" placeholder="e.g. K11 Certified Fitness Trainer" required>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Trainer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PROGRAM CRUD -->
+  <div class="admin-modal" id="modal-program">
+    <div class="glass-card admin-modal-content">
+      <h3 style="font-size:1.3rem; text-transform:uppercase; margin-bottom:1.5rem;">Program Editor</h3>
+      <form id="program-form">
+        <input type="hidden" id="program-id-input">
+        <input type="hidden" id="program-image-url">
+
+        <div class="form-group">
+          <label for="program-name-input" class="form-label">Program Title</label>
+          <input type="text" id="program-name-input" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Program Banner Image</label>
+          <div class="file-upload-wrapper">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drag & drop or click to upload banner</p>
+            <input type="file" id="program-image-input" accept="image/*">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="program-duration-input" class="form-label">Program Duration</label>
+            <input type="text" id="program-duration-input" class="form-control" placeholder="e.g. 12 Weeks" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="program-desc-input" class="form-label">Program Description Summary</label>
+          <textarea id="program-desc-input" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="program-benefits-input" class="form-label">Program Benefits (Comma Separated)</label>
+          <input type="text" id="program-benefits-input" class="form-control" placeholder="Macro assessments, private shower, BMI check" required>
+          <p style="font-size:0.8rem; color:#a0a0a0; margin-top:5px;">Separate each item with a comma.</p>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Program</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMBERSHIP CRUD -->
+  <div class="admin-modal" id="modal-membership">
+    <div class="glass-card admin-modal-content">
+      <h3 style="font-size:1.3rem; text-transform:uppercase; margin-bottom:1.5rem;">Membership Editor</h3>
+      <form id="membership-form">
+        <input type="hidden" id="membership-id-input">
+
+        <div class="form-group">
+          <label for="membership-name-input" class="form-label">Membership Tier Name</label>
+          <input type="text" id="membership-name-input" class="form-control" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="membership-price-input" class="form-label">Price (INR)</label>
+            <input type="number" id="membership-price-input" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="membership-cycle-input" class="form-label">Billing Cycle (e.g. per month, for 3 months)</label>
+            <input type="text" id="membership-cycle-input" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="membership-features-input" class="form-label">Features Included (Comma Separated)</label>
+          <textarea id="membership-features-input" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+          <input type="checkbox" id="membership-popular-input" style="width:20px; height:20px;">
+          <label for="membership-popular-input" class="form-label" style="margin-bottom:0; cursor:pointer;">Mark as Most Popular / Hot Offer</label>
+        </div>
+
+        <div class="form-group">
+          <label for="membership-offer-input" class="form-label">Offer Badge Text (Optional)</label>
+          <input type="text" id="membership-offer-input" class="form-control" placeholder="Save ₹1000! Most Popular">
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TRANSFORMATIONS CRUD -->
+  <div class="admin-modal" id="modal-transformation">
+    <div class="glass-card admin-modal-content">
+      <h3 style="font-size:1.3rem; text-transform:uppercase; margin-bottom:1.5rem;">Transformation Sheet Editor</h3>
+      <form id="transformation-form">
+        <input type="hidden" id="trans-id-input">
+        <input type="hidden" id="trans-before-url">
+        <input type="hidden" id="trans-after-url">
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="trans-name-input" class="form-label">Client Name</label>
+            <input type="text" id="trans-name-input" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="trans-age-input" class="form-label">Age</label>
+            <input type="number" id="trans-age-input" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="trans-lost-input" class="form-label">Weight Difference (e.g. 18 Kg Lost)</label>
+            <input type="text" id="trans-lost-input" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="trans-duration-input" class="form-label">Timeframe (e.g. 4 Months)</label>
+            <input type="text" id="trans-duration-input" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Before Photo</label>
+            <div class="file-upload-wrapper" style="height:100px;">
+              <i class="fas fa-image"></i>
+              <input type="file" id="trans-before-input" accept="image/*">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">After Photo</label>
+            <div class="file-upload-wrapper" style="height:100px;">
+              <i class="fas fa-image"></i>
+              <input type="file" id="trans-after-input" accept="image/*">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="trans-story-input" class="form-label">Success Transformation Story</label>
+          <textarea id="trans-story-input" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TESTIMONIALS CRUD -->
+  <div class="admin-modal" id="modal-testimonial">
+    <div class="glass-card admin-modal-content">
+      <h3 style="font-size:1.3rem; text-transform:uppercase; margin-bottom:1.5rem;">Testimonial Editor</h3>
+      <form id="testimonial-form">
+        <input type="hidden" id="testimonial-id-input">
+        <input type="hidden" id="testimonial-photo-url">
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="testimonial-name-input" class="form-label">Reviewer Name</label>
+            <input type="text" id="testimonial-name-input" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="testimonial-rating-input" class="form-label">Rating (Stars 1-5)</label>
+            <select id="testimonial-rating-input" class="form-control" style="background-color:#1a1a1a;" required>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Reviewer Photo</label>
+          <div class="file-upload-wrapper" style="height:100px;">
+            <i class="fas fa-user"></i>
+            <input type="file" id="testimonial-photo-input" accept="image/*">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="testimonial-review-input" class="form-label">Review Description</label>
+          <textarea id="testimonial-review-input" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Testimonial</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BLOG POSTS CRUD -->
+  <div class="admin-modal" id="modal-blog">
+    <div class="glass-card admin-modal-content" style="max-width:800px;">
+      <h3 style="font-size:1.3rem; text-transform:uppercase; margin-bottom:1.5rem;">Blog Editor</h3>
+      <form id="blog-form">
+        <input type="hidden" id="blog-id-input">
+        <input type="hidden" id="blog-thumb-url">
+        <input type="hidden" id="blog-date-hidden">
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="blog-title-input" class="form-label">Article Title</label>
+            <input type="text" id="blog-title-input" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="blog-cat-input" class="form-label">Category</label>
+            <select id="blog-cat-input" class="form-control" style="background-color:#1a1a1a;" required>
+              <option value="Workout">Workout / Training</option>
+              <option value="Nutrition">Nutrition / Meal Plans</option>
+              <option value="Muscle Gain">Muscle Gain</option>
+              <option value="Weight Loss">Weight Loss</option>
+              <option value="Healthy Lifestyle">Healthy Lifestyle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="blog-author-input" class="form-label">Author Name</label>
+            <input type="text" id="blog-author-input" class="form-control" placeholder="e.g. Coach Karthik">
+          </div>
+          <div class="form-group">
+            <label for="blog-seo-input" class="form-label">SEO Keywords (Comma Separated)</label>
+            <input type="text" id="blog-seo-input" class="form-control" placeholder="fat loss, healthy diet, Trichy gym">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Cover Thumbnail Image</label>
+          <div class="file-upload-wrapper" style="height:100px;">
+            <i class="fas fa-image"></i>
+            <input type="file" id="blog-thumb-input" accept="image/*">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="blog-summary-input" class="form-label">Article Short Summary</label>
+          <input type="text" id="blog-summary-input" class="form-control" required>
+        </div>
+
+        <!-- Simplistic HTML rich editor -->
+        <div class="form-group">
+          <label for="blog-content-input" class="form-label">Article Main Content (HTML tags supported)</label>
+          <div class="rich-text-editor">
+            <div class="editor-toolbar">
+              <button type="button" class="editor-btn" onclick="wrapText('blog-content-input', '<h3>', '</h3>')">H3</button>
+              <button type="button" class="editor-btn" onclick="wrapText('blog-content-input', '<h4>', '</h4>')">H4</button>
+              <button type="button" class="editor-btn" onclick="wrapText('blog-content-input', '<p>', '</p>')">Paragraph</button>
+              <button type="button" class="editor-btn" onclick="wrapText('blog-content-input', '<strong>', '</strong>')">Bold</button>
+            </div>
+            <textarea id="blog-content-input" class="editor-textarea" required placeholder="Write your fitness post here..."></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+          <button type="button" class="btn btn-secondary js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom script helper for text editing wrapper -->
+  <script>
+    function wrapText(areaId, startTag, endTag) {
+      const txtArea = document.getElementById(areaId);
+      if (!txtArea) return;
+      const start = txtArea.selectionStart;
+      const end = txtArea.selectionEnd;
+      const text = txtArea.value;
+      const selectedText = text.substring(start, end);
+      const replacement = startTag + selectedText + endTag;
+      txtArea.value = text.substring(0, start) + replacement + text.substring(end);
+      txtArea.focus();
+    }
+  </script>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>
